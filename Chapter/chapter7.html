@@ -1,0 +1,48 @@
+<html>
+
+<body>
+  <div id="app"></div>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/jsx">
+    let likes = 999;
+
+    function Header({ title }) {
+      console.log(title); // { title: "React" }
+      return <h1>{title}</h1>;
+    }
+
+    function HomePage() {
+      function handleClick() {
+        likes = likes + 1;
+        renderApp();
+      }
+
+      const names = ['Ada Lovelace', 'Grace Hopper', 'Margaret Hamilton'];
+
+      return (
+        <div>
+          <Header title="Develop. Preview. Ship." />
+          <ul>
+            {names.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+          <button onClick={handleClick}>Like({likes})</button>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(app);
+
+    function renderApp() {
+      root.render(<HomePage />);
+    }
+
+    renderApp();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<html>
+
+<body>
+  <div id="app"></div>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/jsx">
+    function Header() {
+  return <h1>Develop. Preview. Ship.</h1>;
+}
+ 
+function HomePage() {
+  return (
+    <div>
+      {/* Nesting the Header component */}
+      <Header />
+      <div>
+        <p>React makes it painless to create interactive UIs.</p>
+        <p>Design simple views for each state in your application.</p>
+        <p>Build encapsulated components that manage their own state.</p>
+      </div>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(app);
+root.render(<HomePage  />);
+  </script>
+</body>
+
+</html>
